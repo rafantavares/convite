@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Convite de gratidão</title>
+<meta name="description" content="Abra para ver a data, o local e confirmar a presença.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0b1d3d">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Você recebeu um convite">
+<meta property="og:description" content="Abra para ver a data, o local e confirmar a presença.">
+<meta property="og:image" content="https://rafantavares.github.io/convite/capa.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Marcellus&family=Pinyon+Script&display=swap">
+<style>
+:root{--bg:#0b1d3d;--deep:#07142c;--line:#34507f;--ink:#f5f8fd;--soft:#b4c4de;--paper:#f9fbfe;--blue:#fff;--night:#dce6f5}
+.inner,.ok{--ink:#0b1d3d;--soft:#4a5c7c;--blue:#12336b;--line:#c3cfe2}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color-scheme:dark;background:var(--bg);color:var(--ink);font:400 17px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+h2{font:400 32px/1.1 Marcellus,Georgia,serif;margin:0 0 10px;text-wrap:balance}
+p{margin:0 0 14px}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+[hidden]{display:none!important}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 22px;border-radius:6px;border:1px solid var(--line);background:none;text-decoration:none;color:var(--ink);font-weight:500}
+.btn:hover{border-color:var(--soft)}
+.main{background:#fff;color:#0b1d3d;border-color:#fff;font-weight:600}
+.main:hover{background:var(--night)}
+.wrap{max-width:680px;margin:auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body class="closed">
+
+<style>
+.stage{display:flex;flex-direction:column;align-items:center;padding:40px 16px 56px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='390' fill='white' fill-opacity='.055'%3E%3Crect x='20' y='14' width='90' height='7' rx='3.5'/%3E%3Crect x='44' y='40' width='150' height='7' rx='3.5'/%3E%3Crect x='68' y='66' width='110' height='7' rx='3.5'/%3E%3Crect x='68' y='92' width='170' height='7' rx='3.5'/%3E%3Crect x='92' y='118' width='80' height='7' rx='3.5'/%3E%3Crect x='68' y='144' width='60' height='7' rx='3.5'/%3E%3Crect x='44' y='170' width='130' height='7' rx='3.5'/%3E%3Crect x='20' y='196' width='40' height='7' rx='3.5'/%3E%3Crect x='20' y='248' width='120' height='7' rx='3.5'/%3E%3Crect x='44' y='274' width='90' height='7' rx='3.5'/%3E%3Crect x='68' y='300' width='140' height='7' rx='3.5'/%3E%3Crect x='44' y='326' width='50' height='7' rx='3.5'/%3E%3Crect x='20' y='352' width='40' height='7' rx='3.5'/%3E%3C/svg%3E"),radial-gradient(100% 620px at 50% 0,#1a3c75,var(--bg) 100%);color:#fff}
+.hello{text-align:center;height:auto}
+.hello b{display:block;font:400 30px/1.15 Marcellus,Georgia,serif;text-wrap:balance}
+.hello span,.tap{color:#d3e1f6}
+.canudo{position:relative;width:min(100%,540px);margin-top:36px;transition:margin .9s ease}
+.roll{position:relative;z-index:2;display:block;width:100%;border:0;padding:0;background:none}
+.roll svg{display:block;width:100%;height:auto;overflow:visible}
+.top{height:26px;border-radius:13px;background:linear-gradient(#fff,#e6eef9 45%,#9fb4d3);box-shadow:0 6px 10px -4px #06194099;opacity:0}
+.sheet{height:0;overflow:hidden;width:93%;margin:-8px auto -28px;background:linear-gradient(90deg,#d5e0f0,var(--paper) 7%,#fff 50%,var(--paper) 93%,#d5e0f0);color:var(--ink);transition:height 1.9s cubic-bezier(.5,.05,.2,1)}
+.inner{color:var(--ink);padding:58px clamp(20px,7vw,52px) 76px;text-align:center}
+.tap{margin-top:52px;text-align:center}
+.tie,.seal{transition:opacity .5s,transform .6s ease-in;transform-box:fill-box;transform-origin:center}
+.closed .stage{min-height:100vh;min-height:100dvh;justify-content:center}
+.opening .seal{opacity:0;transform:translateY(40px) rotate(14deg)}
+.opening .tie{opacity:0;transform:scaleX(1.5)}
+.open .top{opacity:1}
+.open .hello,.open .tap{display:none}
+.open .canudo{margin-top:0}
+.closed .roll:hover svg{transform:translateY(-3px)}
+.roll svg{transition:transform .3s}
+.inner .verse{font-size:16px;color:var(--soft);max-width:30ch;margin:0 auto 30px}
+.inner .verse cite{display:block;font-style:normal;font-weight:500}
+.nome{font:400 clamp(44px,13vw,70px)/1 "Pinyon Script",cursive;color:var(--blue);margin:6px 0 20px;text-wrap:balance}
+.ramo{display:block;width:150px;margin:24px auto 22px;fill:none;stroke:#6d86b0;stroke-width:1.5}
+.convida{font:400 24px/1.25 Marcellus,Georgia,serif;margin:0 0 14px;text-wrap:balance}
+.inner p{max-width:38ch;margin-inline:auto}
+.data{white-space:nowrap;font:400 clamp(20px,5.9vw,30px)/1.15 Marcellus,Georgia,serif;margin:0 0 4px}
+</style>
+<section class="stage">
+  <div class="hello"><span id="sub">Abrindo o convite…</span><b id="to"></b><button class="btn" id="denovo" style="margin-top:20px;color:#fff" hidden>Tentar de novo</button></div>
+  <div class="canudo">
+    <div class="top"></div>
+    <div class="sheet" id="sheet" inert><div class="inner">
+      <p class="verse">“Até aqui nos ajudou o Senhor.”<cite>1 Samuel 7.12</cite></p>
+      <p style="margin-bottom:0">Com gratidão a Deus,</p>
+      <h1 class="nome">Rafael Nunes Tavares</h1>
+      <p class="convida" id="conv"></p>
+      <p>para o culto de gratidão pela minha formatura em Engenharia de Software e, em seguida, para um jantar com os convidados.</p>
+      <svg class="ramo" viewBox="0 0 150 34" aria-hidden="true"><path d="M4 26H146M30 26C44 26 42 8 56 8H92C106 8 104 26 118 26"/><g fill="#fff"><circle cx="30" cy="26" r="4"/><circle cx="62" cy="8" r="4"/><circle cx="86" cy="8" r="4"/></g><circle cx="118" cy="26" r="5" fill="#12336b" stroke="#12336b"/></svg>
+      <p class="data">20 de fevereiro de 2027</p>
+      <p style="margin:0 auto" id="quando"></p>
+    </div></div>
+    <button class="roll" id="roll" aria-label="Abrir o convite" disabled>
+      <svg viewBox="0 0 540 110" aria-hidden="true">
+        <defs>
+          <linearGradient id="g" x2="0" y2="1"><stop stop-color="#ffffff"/><stop offset=".4" stop-color="#e9f0fa"/><stop offset="1" stop-color="#8ca4c8"/></linearGradient>
+          <linearGradient id="r" x2="0" y2="1"><stop stop-color="#4a6ea8"/><stop offset=".45" stop-color="#244782"/><stop offset="1" stop-color="#10254c"/></linearGradient>
+          <radialGradient id="s" cx=".36" cy=".3" r=".8"><stop stop-color="#274a85"/><stop offset=".6" stop-color="#12305f"/><stop offset="1" stop-color="#081a38"/></radialGradient>
+          <radialGradient id="h"><stop stop-color="#000" stop-opacity=".55"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+        </defs>
+        <ellipse cx="270" cy="98" rx="262" ry="14" fill="url(#h)"/>
+        <path d="M14 20H526V88H14Z" fill="url(#g)"/>
+        <path d="M14 66C150 61 390 71 526 65" fill="none" stroke="#6c87b0" stroke-opacity=".5"/>
+        <g fill="none" stroke="#6c87b0" stroke-width="1.4"><ellipse cx="14" cy="54" rx="11" ry="34" fill="#d3dfef"/><ellipse cx="14" cy="55" rx="7" ry="24" fill="#b3c5de"/><ellipse cx="15" cy="56" rx="4" ry="14" fill="#6580a8"/></g>
+        <ellipse cx="526" cy="54" rx="11" ry="34" fill="url(#g)"/>
+        <g class="tie">
+          <path d="M256 84L236 142L250 136L258 148L272 86Z" fill="#1f3f76"/><path d="M284 84L306 140L292 136L284 148L268 86Z" fill="#2b4f8c"/>
+          <path d="M252 19H288V89H252Z" fill="url(#r)"/>
+        </g>
+        <g class="seal">
+          <path d="M270 22c8-3 13 3 20 5s11 8 11 15 5 12 1 19-5 13-12 17-13 8-21 7-16-1-21-8-12-11-11-19-2-15 4-21 9-9 15-12 9-2 14-3Z" fill="url(#s)"/>
+          <circle cx="270" cy="54" r="25" fill="none" stroke="#a9c6f0" stroke-opacity=".55" stroke-width="1.2"/>
+          <path d="M270 45L282 51L270 57L258 51ZM263.500 55.500V60C267 63 273 63 276.500 60V55.500L270 59Z" fill="#dbe8fb"/>
+          <path d="M256 44C252 44 254 52 250.500 54C254 56 252 64 256 64M284 44C288 44 286 52 289.500 54C286 56 288 64 284 64" fill="none" stroke="#dbe8fb" stroke-width="1.7" stroke-linecap="round"/>
+        </g>
+      </svg>
+    </button>
+  </div>
+  <p class="tap" id="tap" hidden>Toque no lacre para abrir</p>
+</section>
+
+<main id="corpo" hidden>
+<style>
+.info{padding:56px 0 64px}
+.prog{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:34px 0 26px}
+.prog div{position:relative;border-top:2px solid var(--line);padding:20px 16px 0 0}
+.prog div::before{content:'';position:absolute;top:-8px;left:0;width:10px;height:10px;border:2px solid var(--blue);border-radius:50%;background:var(--bg)}
+.prog div+div::before{background:var(--blue)}
+.prog b{display:block;font:400 23px/1.2 Marcellus,Georgia,serif}
+.prog span{color:var(--soft)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.soft{color:var(--soft)}
+</style>
+<section class="info"><div class="wrap">
+  <h2 id="faltam"></h2>
+  <div class="prog" id="prog"></div>
+  <div id="lugar"></div>
+</div></section>
+
+<style>
+.rsvp{background:var(--deep);padding:64px 0 110px;min-height:70vh}
+.pes{border:0;margin:0;padding:20px 0;border-top:1px solid var(--line)}
+.pes legend{float:left;width:100%;font-weight:600;font-size:18px;margin-bottom:10px}
+.pes legend small{font-weight:400;font-size:15px;color:var(--soft)}
+.seg{clear:both;display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:8px}
+.seg.two{grid-template-columns:1fr 1fr}
+.seg label{position:relative;cursor:pointer}
+.seg input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.seg span{display:flex;align-items:center;justify-content:center;text-align:center;min-height:50px;padding:6px 8px;line-height:1.2;font-size:16px;border:1px solid var(--line);border-radius:6px;background:var(--bg)}
+.seg input:checked+span{background:var(--blue);border-color:var(--blue);color:#0b1d3d;font-weight:600}
+.seg input:focus-visible+span{outline:2px solid var(--ink);outline-offset:3px}
+.f{display:block;margin-top:18px}
+.f>span{display:block;font-weight:500;margin-bottom:6px}
+.f input,.f textarea{width:100%;min-height:50px;padding:11px 14px;border:1px solid var(--line);border-radius:6px;background:var(--bg);display:block;resize:vertical}
+.step{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-top:1px solid var(--line)}
+.step div{display:flex;align-items:center;gap:6px}
+.step output{width:36px;text-align:center;font-size:20px;font-weight:600}
+.step button{width:46px;padding:0;font-size:22px}
+.err{color:#ffc2b8;margin:16px 0 0}
+.send{width:100%;margin-top:22px;min-height:54px}
+.ok{background:#fff;color:var(--ink);padding:32px 24px;border-radius:4px}
+.ok ul{list-style:none;margin:20px 0;padding:0}
+.ok li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;padding:10px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
+.ok li b{font-weight:600}
+.ok .btn{border-color:#8fa3c4}
+.bar{position:fixed;z-index:5;inset:auto 0 0;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:#07142cf2;border-top:1px solid var(--line);text-align:center;transition:transform .3s}
+.bar .btn{width:min(100%,420px)}
+.bar.off{transform:translateY(110%);visibility:hidden}
+</style>
+<section class="rsvp" id="rsvp"><div class="wrap" id="form"></div></section>
+
+
+<div class="bar" id="bar"><a class="btn main" href="#rsvp">Confirmar presença</a></div>
+</main>
+
+<script type="module">
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js';
+import { getFirestore, doc, getDoc, setDoc, updateDoc, serverTimestamp } from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore-lite.js';
+import { firebaseConfig } from './config.js';
+
+const $=i=>document.getElementById(i), root=document.body;
+const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const cod=new URLSearchParams(location.search).get('c')||'';
+const OPC=[['j','Vai'],['n','Não vai']];
+let db, C=null, EV={}, fam=false, aberto=false, enviando=false;
+let S={r:{},rest:'',msg:'',nome:'',vai:'',ad:1,cr:0,feito:0,err:''};
+
+// O id da resposta da família fica no aparelho, para a pessoa poder mudar depois.
+const CH='resposta-'+cod;
+const le=()=>{try{return localStorage.getItem(CH)}catch{return null}};
+const guarda=v=>{try{localStorage.setItem(CH,v)}catch{}};
+let rid=le();
+
+const seg=(name,ops,val,cls='')=>`<div class="seg ${cls}">${ops.map(([v,t])=>`<label><input type="radio" id="${name}-${v}" name="${name}" value="${v}" ${v===val?'checked':''}><span>${t}</span></label>`).join('')}</div>`;
+const campo=(id,t,max,area)=>`<label class="f"><span>${t} <small class="soft">(opcional)</small></span>${area?`<textarea id="${id}" rows="3" maxlength="${max}">${esc(S[id])}</textarea>`:`<input id="${id}" maxlength="${max}" value="${esc(S[id])}">`}</label>`;
+const ms=()=>EV.limite?EV.limite.toMillis():Infinity;
+const noPrazo=()=>Date.now()<ms();
+const prazo=()=>EV.prazo?new Date(EV.prazo+'T12:00:00').toLocaleDateString('pt-BR',{day:'numeric',month:'long'}):'';
+const hora=()=>{const [h,m]=EV.culto.split(':');return +h+'h'+(m==='00'?'':m)};
+const utc=d=>d.toISOString().replace(/[-:]|\.\d+/g,'');
+
+function agenda(){
+  const loc=[EV.nome,EV.end].filter(Boolean).join(', ');
+  if(!EV.culto)return{d:'20270220/20270221',loc};
+  const a=new Date(`2027-02-20T${EV.culto}:00-03:00`),b=new Date(+a+4*36e5);
+  return{d:utc(a)+'/'+utc(b),loc};
+}
+function info(){
+  $('conv').textContent=fam?'convida a nossa família':`convida ${C.n}`;
+  $('quando').textContent=EV.culto?`sábado, às ${hora()}`:'sábado';
+  const h=new Date(),d=Math.round((new Date(2027,1,20)-new Date(h.getFullYear(),h.getMonth(),h.getDate()))/864e5);
+  $('faltam').textContent=d>1?`Faltam ${d} dias`:d===1?'É amanhã':d===0?'É hoje':'Obrigado por celebrar comigo';
+  $('prog').innerHTML=[['Culto de gratidão',EV.culto?hora():'Horário em breve'],['Jantar','Logo após o culto']].map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('');
+  const {d:dt,loc}=agenda(),q=encodeURIComponent(loc),t='Culto de gratidão: formatura do Rafael';
+  const a=(u,x)=>`<a class="btn" target="_blank" rel="noopener" href="${u}">${x}</a>`;
+  const falta=!EV.culto&&!loc?'O horário e o local serão informados':!loc?'O local será informado':!EV.culto?'O horário será informado':'';
+  $('lugar').innerHTML=(loc?`<p><b>${esc(EV.nome||'')}</b><br><span class="soft">${esc(EV.end||'')}</span></p>`:'')
+    +(falta?`<p class="soft">${falta} aqui, neste mesmo link.</p>`:'')
+    +`<div class="acts">${loc?a('https://www.google.com/maps/search/?api=1&query='+q,'Google Maps')+a('https://waze.com/ul?q='+q,'Waze'):''}${a('https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(t)+'&dates='+dt+'&location='+q,'Google Agenda')}<button class="btn" id="ics">Agenda do celular</button></div>`;
+  $('ics').onclick=()=>{
+    const [i,f]=dt.split('/'),v=EV.culto?'':';VALUE=DATE',x=s=>s.replace(/([\\,;])/g,'\\$1').replace(/\r?\n/g,' ');
+    const txt=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Convite//PT','BEGIN:VEVENT','UID:culto-gratidao-20270220@convite','DTSTAMP:'+utc(new Date()),`DTSTART${v}:${i}`,`DTEND${v}:${f}`,'SUMMARY:'+x(t),'LOCATION:'+x(loc),'END:VEVENT','END:VCALENDAR'].join('\r\n');
+    const u=URL.createObjectURL(new Blob([txt],{type:'text/calendar'})),l=document.createElement('a');
+    l.href=u;l.download='culto-de-gratidao.ics';l.click();setTimeout(()=>URL.revokeObjectURL(u),9e3);
+  };
+}
+
+function form(){
+  let h; const pode=noPrazo();
+  if(S.feito){
+    const nenhum=fam?S.vai==='n':C.p.every((p,i)=>S.r[i]==='n');
+    const li=fam?(nenhum?[[S.nome,'Não vai conseguir ir']]:[[S.nome,'Vai'],['Adultos',S.ad],['Crianças',S.cr]]):C.p.map((p,i)=>[p.n,OPC.find(o=>o[0]===S.r[i])[1]]);
+    h=`<div class="ok" tabindex="-1" id="ok"><h2>${nenhum?'Resposta recebida':'Presença confirmada'}</h2><p>${nenhum?'Obrigado por avisar. Sua companhia fará falta.':'Obrigado por celebrar este dia comigo.'}</p><ul>${li.map(([a,b])=>`<li><b>${esc(a)}</b><span>${esc(b)}</span></li>`).join('')}</ul>${pode?`<p>Você pode mudar a resposta${prazo()?' até '+prazo():''}.</p><button class="btn" id="mudar">Alterar resposta</button>`:'<p>O prazo para mudar a resposta terminou. Se precisar, fale direto comigo.</p>'}</div>`;
+  }else if(!pode){
+    h=`<h2>O prazo terminou</h2><p class="soft">As confirmações foram até ${prazo()}. Se ainda quiser responder, fale direto comigo.</p>`;
+  }else{
+    h=`<h2>Confirme a presença</h2><p class="soft">Responda${prazo()?' até '+prazo():''}, para prepararmos o jantar.</p>`;
+    if(fam){
+      h+=`<label class="f" style="margin-bottom:20px"><span>Seu nome</span><input id="nome" autocomplete="name" maxlength="80" value="${esc(S.nome)}"></label>`+seg('vai',[['s','Vou'],['n','Não vou conseguir']],S.vai,'two');
+      if(S.vai==='s')h+=`<div style="margin-top:20px">${[['ad','Adultos, contando você'],['cr','Crianças']].map(([k,t])=>`<div class="step"><span>${t}</span><div><button class="btn" data-k="${k}" data-d="-1" aria-label="Diminuir ${t}">−</button><output id="o-${k}">${S[k]}</output><button class="btn" data-k="${k}" data-d="1" aria-label="Aumentar ${t}">+</button></div></div>`).join('')}</div>`+campo('rest','Alguma restrição alimentar?',300);
+      if(S.vai)h+=campo('msg','Deixe uma mensagem',1000,1);
+    }else{
+      if(C.p.length>1)h+=`<button class="btn" id="todos" style="width:100%;margin:6px 0 22px">Vamos todos</button>`;
+      h+=C.p.map((p,i)=>`<fieldset class="pes"><legend>${esc(p.n)}${p.c?' <small>criança</small>':''}</legend>${seg('p'+i,OPC,S.r[i],'two')}</fieldset>`).join('');
+      if(Object.values(S.r).includes('j'))h+=campo('rest','Alguma restrição alimentar?',300);
+      h+=campo('msg','Deixe uma mensagem',1000,1);
+    }
+    h+=`<p class="err" role="alert" ${S.err?'':'hidden'}>${esc(S.err)}</p><button class="btn main send" id="send" ${enviando?'disabled':''}>${enviando?'Enviando…':'Enviar resposta'}</button>`;
+  }
+  const f=document.activeElement?.id; $('form').innerHTML=h; if(f&&$(f))$(f).focus({preventScroll:true});
+}
+
+async function enviar(){
+  const falta=fam?[]:C.p.filter((p,i)=>!S.r[i]).map(p=>p.n);
+  S.err=fam?(!S.nome.trim()?'Escreva seu nome.':!S.vai?'Escolha se você vai ou não.':''):falta.length?'Falta responder por: '+falta.join(', ')+'.':'';
+  if(S.err)return form();
+  enviando=true;form();
+  const vai=fam?S.vai==='s':Object.values(S.r).includes('j');
+  const base={x:vai?S.rest.trim():'',m:S.msg.trim(),em:serverTimestamp()};
+  try{
+    if(!fam)await updateDoc(doc(db,'convites',cod),{r:C.p.map((p,i)=>S.r[i]).join(''),...base});
+    else{
+      const id=rid||Array.from(crypto.getRandomValues(new Uint8Array(12)),b=>b.toString(16).padStart(2,'0')).join('');
+      await setDoc(doc(db,'convites',cod,'respostas',id),{n:S.nome.trim(),vai:S.vai,ad:S.ad,cr:S.cr,...base});
+      rid=id;guarda(id);
+    }
+    S.feito=1;
+  }catch(e){console.error(e);S.err=e.code==='permission-denied'?'Não foi possível gravar. O convite pode ter sido alterado: recarregue a página e tente de novo.':'Sem conexão. Sua resposta ainda não foi enviada; tente de novo.'}
+  enviando=false;form();
+  if(S.feito){$('rsvp').scrollIntoView();$('ok').focus({preventScroll:true})}
+}
+
+$('form').addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b||enviando)return;
+  if(b.id==='todos'){C.p.forEach((p,i)=>S.r[i]='j');S.err='';form()}
+  else if(b.dataset.k){const k=b.dataset.k;S[k]=Math.min(15,Math.max(k==='ad'?1:0,S[k]+ +b.dataset.d));$('o-'+k).textContent=S[k]}
+  else if(b.id==='mudar'){S.feito=0;form()}
+  else if(b.id==='send')enviar();
+});
+$('form').addEventListener('input',e=>{const i=e.target.id;if(['rest','msg','nome'].includes(i))S[i]=e.target.value});
+$('form').addEventListener('change',e=>{
+  const t=e.target; if(t.type!=='radio')return;
+  if(t.name==='vai')S.vai=t.value; else S.r[t.name.slice(1)]=t.value;
+  S.err='';form();
+});
+
+const sheet=$('sheet'), calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function pronto(){aberto=true;sheet.style.height='auto';sheet.inert=false;root.className='open';$('roll').disabled=true;$('roll').setAttribute('aria-hidden','true');document.querySelectorAll('.tie,.seal').forEach(x=>x.style.display='none');$('corpo').hidden=false}
+$('roll').addEventListener('click',()=>{
+  if(aberto||root.classList.contains('opening'))return;
+  if(calm)return pronto();
+  root.classList.add('opening');
+  setTimeout(()=>{root.className='opening open';sheet.style.height=sheet.scrollHeight+'px';setTimeout(pronto,1950)},560);
+});
+const vis=new IntersectionObserver(a=>$('bar').classList.toggle('off',a[0].isIntersecting||a[0].boundingClientRect.top<0));
+vis.observe($('rsvp'));
+
+const aviso=(a,b,re)=>{$('sub').textContent=a;$('to').textContent=b;$('denovo').hidden=!re};
+async function carregar(){
+  aviso('Abrindo o convite…','');
+  if(firebaseConfig.projectId==='COLE_AQUI')return aviso('Falta preencher o arquivo config.js','Convite em preparação');
+  if(!/^[A-Za-z0-9]{10,40}$/.test(cod))return aviso('Confira se o link foi copiado inteiro','Convite não encontrado');
+  try{
+    db??=getFirestore(initializeApp(firebaseConfig));
+    const [c,ev]=await Promise.all([getDoc(doc(db,'convites',cod)),getDoc(doc(db,'config','evento'))]);
+    if(!c.exists())return aviso('Confira o link ou fale com quem enviou','Convite não encontrado');
+    C=c.data();EV=ev.data()||{};fam=C.tipo==='fam';
+    if(fam&&rid){
+      const a=(await getDoc(doc(db,'convites',cod,'respostas',rid))).data();
+      if(a)S={...S,nome:a.n,vai:a.vai,ad:a.ad,cr:a.cr,rest:a.x,msg:a.m,feito:1}; else rid=null;
+    }else if(!fam){
+      [...(C.r||'')].forEach((v,i)=>{if(v!=='-')S.r[i]=v});
+      S.rest=C.x||'';S.msg=C.m||'';S.feito=+C.p.every((p,i)=>S.r[i]);
+    }
+  }catch(e){console.error(e);return aviso('Verifique sua conexão','Não foi possível abrir',true)}
+  aviso('Um convite para',fam?'nossa família':C.n);
+  info();form();$('tap').hidden=false;$('roll').disabled=false;
+}
+$('denovo').onclick=carregar;
+carregar();
+</script>
+</body>
+</html>

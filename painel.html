@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Painel do convite</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#07142c">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Marcellus&display=swap">
+<style>
+:root{--bg:#0b1d3d;--deep:#07142c;--up:#12294f;--line:#34507f;--ink:#f5f8fd;--soft:#b4c4de;--wait:#7f9cc9}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color-scheme:dark;background:var(--bg);color:var(--ink);font:400 16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font:400 26px/1.15 Marcellus,Georgia,serif;margin:0}
+p{margin:0 0 12px}
+button,input,select{font:inherit;color:inherit}
+button,label{cursor:pointer}
+:focus-visible{outline:2px solid #fff;outline-offset:2px}
+[hidden]{display:none!important}
+.w{max-width:1040px;margin:auto;padding:0 18px}
+.soft{color:var(--soft)}
+.b{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 16px;border:1px solid var(--line);border-radius:6px;background:none;color:var(--ink);font-weight:500;text-decoration:none}
+.b:hover{border-color:var(--soft)}
+.p{background:#fff;border-color:#fff;color:#0b1d3d;font-weight:600}
+.f{display:block;margin-bottom:14px}.f>span{display:block;font-weight:500;margin-bottom:5px}
+input:not([type=checkbox]),select{width:100%;min-height:46px;padding:9px 12px;border:1px solid var(--line);border-radius:6px;background:var(--deep)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.hd{background:var(--deep);padding-top:20px}
+.hd .l{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.nav{display:flex;gap:22px;margin-top:12px}
+.nav button{border:0;background:none;padding:12px 0;color:var(--soft);font-weight:500;border-bottom:3px solid transparent}
+.nav [aria-selected=true]{color:#fff;border-color:#fff}
+.sum{padding:28px 0 26px;border-bottom:1px solid var(--line)}
+.sum .w{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px 48px;align-items:end}
+.big{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.big b{font:400 72px/1 Marcellus,Georgia,serif}
+.big span{font-size:18px}
+.lot{display:flex;height:16px;border-radius:8px;overflow:hidden;background:var(--deep);margin:14px 0 8px}
+.lot i{background:#fff}.lot i+i{background:repeating-linear-gradient(135deg,var(--wait) 0 4px,#4b679a 4px 8px)}
+.mini{display:grid;grid-template-columns:repeat(2,auto);gap:8px 40px;justify-content:start}
+.mini b{display:block;font-size:28px;line-height:1.1}
+.mini span{color:var(--soft);font-size:15px}
+@media(max-width:700px){.sum .w{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="login" id="login"><h1>Painel do convite</h1><p class="soft" id="lmsg" role="status" style="margin:0;max-width:40ch">Carregando…</p><button class="b p" id="entrar" hidden>Entrar com Google</button></div>
+<div id="app" hidden>
+<header class="hd"><div class="w">
+  <div class="l"><h1>Painel do convite</h1><button class="b p" id="novo" style="white-space:nowrap;flex:none">Novo convite</button></div>
+  <div class="nav" role="tablist"><button role="tab" data-t="lista">Convidados</button><button role="tab" data-t="jantar">Jantar</button><button role="tab" data-t="evento">Evento</button></div>
+</div></header>
+<section class="sum"><div class="w">
+  <div><div class="big"><b id="nj"></b><span id="njt"></span></div><div class="lot" id="lot"></div><span class="soft" id="max"></span></div>
+  <div class="mini" id="mini"></div>
+</div></section>
+
+<style>
+main.w{padding-top:24px;padding-bottom:80px}
+.tools{display:grid;gap:12px;margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:44px;padding:6px 14px;border:1px solid var(--line);border-radius:22px;background:none}
+.chips [aria-pressed=true]{background:#fff;color:#0b1d3d;border-color:#fff;font-weight:600}
+.it{border-bottom:1px solid var(--line)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;width:100%;padding:14px 0;border:0;background:none;text-align:left;align-items:center}
+.row b{font-size:17px;font-weight:600}
+.row small{grid-column:1;font-size:15px;color:var(--soft)}
+.st{grid-row:1/3;grid-column:2;font-size:15px;padding:4px 11px;border-radius:14px;border:1px solid var(--line);white-space:nowrap}
+.st.ok{background:#fff;color:#0b1d3d;border-color:#fff;font-weight:600}.st.wait{background:#29467a;border-color:#29467a}.st.no{color:var(--soft)}.st.off{border-style:dashed}
+.more{background:var(--up);border-radius:8px;padding:16px;margin-bottom:16px}
+.pp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,180px);gap:12px;align-items:center;margin-bottom:8px}
+.q{margin:14px 0 0}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 48px}
+.cols h2{font-size:22px;margin-bottom:14px}
+.tb{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid var(--line)}
+textarea{font:inherit;color:inherit;width:100%;min-height:190px;padding:10px 12px;border:1px solid var(--line);border-radius:6px;background:var(--deep)}
+.login{min-height:100vh;min-height:100dvh;display:grid;place-content:center;justify-items:center;text-align:center;gap:16px;padding:20px}
+@media(max-width:700px){.cols{grid-template-columns:minmax(0,1fr)}}
+dialog{width:min(94vw,500px);max-height:92vh;overflow:auto;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:22px}
+dialog::backdrop{background:#030a18cc}
+dialog h2{margin-bottom:18px}
+.pl{display:grid;grid-template-columns:minmax(0,1fr) auto 44px;gap:10px;align-items:center;margin-bottom:8px}
+.pl label{display:flex;gap:7px;align-items:center;min-height:44px}.pl input[type=checkbox]{width:20px;height:20px;accent-color:#fff}
+.pl .b{padding:0}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#fff;color:#0b1d3d;padding:12px 18px;border-radius:8px;font-weight:600;width:max-content;max-width:92vw}
+</style>
+<main class="w">
+  <section id="lista">
+    <div class="tools"><input id="busca" type="search" placeholder="Buscar por nome" aria-label="Buscar por nome"><div class="chips" id="chips"></div></div>
+    <div id="its"></div>
+  </section>
+  <section id="jantar"></section>
+  <section id="evento"></section>
+</main>
+</div>
+<dialog id="dlg" aria-labelledby="dt"></dialog>
+<div id="toast" role="status" hidden></div>
+
+<script type="module">
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js';
+import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js';
+import { getFirestore, doc, collection, getDoc, setDoc, updateDoc, deleteDoc, writeBatch, onSnapshot, serverTimestamp, Timestamp } from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js';
+import { firebaseConfig } from './config.js';
+
+const $=i=>document.getElementById(i), esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const R={'':'Sem resposta',j:'Vai',n:'Não vai'};
+const ST={ok:'Confirmado',no:'Não vai',wait:'Sem resposta',off:'Não enviado'};
+const F=[['todos','Todos'],['wait','Sem resposta'],['ok','Confirmados'],['no','Não vão'],['off','Falta enviar'],['fam','Família']];
+const S={t:'lista',f:'todos',ab:null,del:null};
+let db,auth,conv=[],cont={},fam=[],ev={},cfg={},soltar=[],soltaFam=null,famAtual=null;
+
+const codigo=()=>{const a='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789';let s='';while(s.length<16)for(const b of crypto.getRandomValues(new Uint8Array(24)))if(b<224&&s.length<16)s+=a[b%56];return s};
+const st=g=>g.p.some(p=>p.r==='j')?'ok':g.p.every(p=>p.r==='n')?'no':g.e?'wait':'off';
+const todos=()=>[...conv,...fam];
+const pes=()=>todos().flatMap(g=>g.p), n=(r,c)=>pes().filter(p=>p.r===r&&(c===undefined||!!p.c===c)).length;
+const pl=(q,a,b)=>q+' '+(q===1?a:b);
+const dia=()=>ev.prazo?ev.prazo.split('-').reverse().slice(0,2).join('/'):'';
+const toast=t=>{$('toast').textContent=t;$('toast').hidden=false;clearTimeout(toast.k);toast.k=setTimeout(()=>$('toast').hidden=true,3200)};
+const copia=(t,m)=>navigator.clipboard.writeText(t).then(()=>toast(m),()=>toast('O navegador não permitiu copiar'));
+const faz=async(f,ok)=>{try{await f();if(ok)toast(ok);return true}catch(e){console.error(e);toast(e.code==='permission-denied'?'Sem permissão para gravar':'Não foi possível gravar. Verifique a conexão.');return false}};
+const link=c=>new URL('./?c='+c,location.href).href;
+const fone=t=>{const d=(t||'').replace(/\D/g,'');return d.length===10||d.length===11?'55'+d:d};
+const wa=(tel,t)=>`https://wa.me/${fone(tel)}?text=`+encodeURIComponent(t);
+const zap=g=>{const s=st(g),l=link(g.id),ate=dia()?` até ${dia()}`:'';return wa(g.tel,s==='ok'||s==='no'?`Olá, ${g.n}! Há uma atualização no convite do meu culto de gratidão. Veja aqui: ${l}`:g.e?`Olá, ${g.n}! Passando para lembrar do convite do meu culto de gratidão. Você consegue responder${ate}? ${l}`:`Olá, ${g.n}! Quero celebrar minha formatura com vocês. Aqui está o convite: ${l}`)};
+const junta=p=>{const r=p.map(x=>x.r||'-').join('');return /[jn]/.test(r)?r:''};
+
+function resumo(){
+  const j=n('j'),v=n(''),t=+cfg.teto||0,base=Math.max(t,j+v,1);
+  $('nj').textContent=j;$('njt').textContent=`${j===1?'pessoa confirmada':'pessoas confirmadas'}: ${pl(n('j',false),'adulto','adultos')} e ${pl(n('j',true),'criança','crianças')}`;
+  $('lot').innerHTML=`<i style="width:${j/base*100}%"></i><i style="width:${v/base*100}%"></i>`;
+  $('max').textContent=`Se todos os pendentes vierem, serão ${j+v}.`+(t?(j+v>t?` Passa ${j+v-t} do limite de ${t}.`:` O limite é ${t}.`):'');
+  $('mini').innerHTML=[[v,'sem resposta'],[n('n'),'não vão']].map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('');
+}
+function lista(){
+  const passa=(g,k)=>k==='todos'||(k==='fam'?g.fam:st(g)===k);
+  $('chips').innerHTML=F.map(([k,t])=>`<button id="f-${k}" data-f="${k}" aria-pressed="${S.f===k}">${t} ${todos().filter(g=>passa(g,k)).length}</button>`).join('');
+  const b=$('busca').value.trim().toLowerCase();
+  const l=todos().filter(g=>passa(g,S.f)&&(!b||(g.n+' '+g.p.map(p=>p.n).join(' ')).toLowerCase().includes(b)));
+  $('its').innerHTML=l.map(g=>{
+    const s=st(g),q=g.p.filter(p=>p.r==='j').length,a=S.ab===g.id,N=g.p.length;
+    return `<div class="it"><button class="row" id="g-${g.id}" data-a="${g.id}" aria-expanded="${a}"><b>${esc(g.n)}</b><small>${g.fam?'Link da família, ':''}${s==='no'&&g.fam?'não consegue ir':s==='ok'&&q<N?`${q} de ${N} pessoas vão`:pl(N,'pessoa','pessoas')}</small><span class="st ${s}">${ST[s]}</span></button>`
+    +(a?`<div class="more">${g.fam?`<p style="margin:0">${s==='ok'?`${pl(g.ad,'adulto','adultos')} e ${pl(g.cr,'criança','crianças')}`:'Respondeu que não vai conseguir.'}</p>`:g.p.map((p,i)=>`<div class="pp"><span>${esc(p.n)}${p.c?' <span class="soft">(criança)</span>':''}</span><select id="r-${g.id}-${i}" data-g="${g.id}" data-i="${i}" aria-label="Resposta de ${esc(p.n)}">${Object.entries(R).map(([k,t])=>`<option value="${k}" ${k===p.r?'selected':''}>${t}</option>`).join('')}</select></div>`).join('')}
+    ${g.x?`<p class="q"><b>Restrição:</b> ${esc(g.x)}</p>`:''}${g.m?`<p class="q"><b>Recado:</b> ${esc(g.m)}</p>`:''}
+    <div class="acts">${g.fam?'':`<a class="b p" target="_blank" rel="noopener" data-z="${g.id}" href="${esc(zap(g))}">${s==='off'?'Enviar no WhatsApp':s==='wait'?'Lembrar no WhatsApp':'Avisar no WhatsApp'}</a><button class="b" data-c="${g.id}">Copiar link</button><button class="b" data-e="${g.id}">Editar</button>${g.e?`<button class="b" data-ne="${g.id}">Marcar como não enviado</button>`:`<button class="b" data-sim="${g.id}">Marcar como enviado</button>`}`}<button class="b" data-x="${g.id}">${S.del===g.id?'Toque de novo para excluir':'Excluir'}</button></div></div>`:'')+`</div>`}).join('')||`<p class="soft" style="padding:24px 0">${todos().length?'Nenhum convite aqui.':'Cadastre o primeiro em “Novo convite” ou cole a lista inteira na aba Evento.'}</p>`;
+}
+const restr=()=>todos().filter(g=>g.x&&g.p.some(p=>p.r==='j'));
+function jantar(){
+  const x=restr();
+  $('jantar').innerHTML=`<div class="cols"><div><h2>Para quem vai cozinhar</h2>${[['Adultos',n('j',false)],['Crianças',n('j',true)],['Total confirmado',n('j')]].map(([a,b])=>`<div class="tb"><span>${a}</span><b>${b}</b></div>`).join('')}<div class="acts"><button class="b p" id="cozinha">Copiar resumo</button><button class="b" id="csv">Baixar planilha</button></div></div><div><h2>Restrições alimentares</h2>${x.map(g=>`<div class="tb"><span>${esc(g.x)}</span><span class="soft">${esc(g.n)}</span></div>`).join('')||'<p class="soft">Nenhuma informada.</p>'}</div></div>`;
+}
+function evento(){
+  const c=(k,t,y,v)=>`<label class="f"><span>${t}</span><input id="ev-${k}" type="${y}" value="${esc(v??'')}"></label>`;
+  $('evento').innerHTML=`<div class="cols"><div><h2>Horário e local</h2>${c('culto','Horário de início','time',ev.culto)}${c('nome','Nome do local','text',ev.nome)}${c('end','Endereço','text',ev.end)}</div><div><h2>Regras</h2>${c('prazo','Responder até','date',ev.prazo)}${c('teto','Limite de pessoas','number',cfg.teto)}<p class="soft">Enquanto o horário ou o local estiver vazio, o convite mostra “em breve”. Ao salvar, todos os links já enviados passam a mostrar os novos dados.</p><button class="b p" id="salvar">Salvar</button></div>
+  <div><h2>Grupo da família</h2><p class="soft">Um link único para mandar no grupo. Quem abrir informa o nome e quantas pessoas vão.</p><div class="acts" style="margin-top:0">${cfg.familia?`<a class="b p" target="_blank" rel="noopener" href="${esc(wa('',`Família, quero celebrar minha formatura com vocês! Aqui está o convite: ${link(cfg.familia)}`))}">Enviar no WhatsApp</a><button class="b" id="cfam">Copiar link</button>`:'<button class="b p" id="gfam">Criar link da família</button>'}</div></div>
+  <div><h2>Cadastrar vários de uma vez</h2><p class="soft">Cole a lista inteira, com um convite por linha.</p><button class="b" id="colar">Colar lista</button></div>
+  <div><h2>Conta</h2><p class="soft">${esc(auth?.currentUser?.email||'')}</p><button class="b" id="sair">Sair</button></div></div>`;
+}
+function aba(){document.querySelectorAll('[data-t]').forEach(b=>{b.setAttribute('aria-selected',b.dataset.t===S.t);$(b.dataset.t).hidden=b.dataset.t!==S.t})}
+function tudo(){const f=document.activeElement?.id;aba();resumo();lista();jantar();if(f&&$(f))$(f).focus({preventScroll:true})}
+
+let E=null;
+function dialogo(g){E=g?JSON.parse(JSON.stringify(g)):{n:'',tel:'',x:'',m:'',p:[{n:'',c:false,r:''}]};pinta();$('dlg').showModal()}
+function pinta(er=''){
+  $('dlg').innerHTML=`<h2 id="dt">${E.id?'Editar convite':'Novo convite'}</h2><label class="f"><span>Como o nome aparece no convite</span><input id="d-n" maxlength="80" value="${esc(E.n)}" placeholder="Ex.: Marcos, Ana e família"></label><label class="f"><span>WhatsApp com DDD <small class="soft">(opcional)</small></span><input id="d-t" type="tel" value="${esc(E.tel||'')}"></label><p style="font-weight:500;margin-bottom:5px">Pessoas incluídas</p>${E.p.map((p,i)=>`<div class="pl"><input id="d-p${i}" data-pn="${i}" maxlength="60" value="${esc(p.n)}" placeholder="Nome ou Acompanhante" aria-label="Pessoa ${i+1}"><label><input type="checkbox" id="d-c${i}" data-pc="${i}" ${p.c?'checked':''}>Criança</label><button class="b" data-pr="${i}" aria-label="Remover pessoa ${i+1}" ${E.p.length<2?'disabled style="visibility:hidden"':''}>×</button></div>`).join('')}<button class="b" id="d-add">Adicionar pessoa</button><p role="alert" style="color:#ffc2b8;margin:12px 0 0">${er}</p><div class="acts"><button class="b p" id="d-ok">Salvar convite</button><button class="b" id="d-no">Cancelar</button></div>`;
+}
+const novoDoc=(n,p)=>({tipo:'ind',n,p,r:'',x:'',m:'',em:null,criado:serverTimestamp()});
+// Linha: nome do convite; WhatsApp; pessoas separadas por vírgula (* = criança)
+function lerLista(t){
+  return t.split('\n').map((l,i)=>({l:l.trim(),i:i+1})).filter(x=>x.l).map(({l,i})=>{
+    const [n,tel='',ps='']=l.split(';').map(s=>s.trim());
+    const p=(ps||n).split(ps?',':'\n').map(s=>s.trim()).filter(Boolean).map(s=>({n:s.replace(/\*$/,'').trim().slice(0,60),c:s.endsWith('*')}));
+    const d=fone(tel);
+    return{n:(n||'').slice(0,80),tel,p,er:!n||p.some(x=>!x.n)?`linha ${i} sem nome`:tel&&(d.length<12||d.length>13)?`linha ${i} com WhatsApp incompleto`:''};
+  });
+}
+function colar(){
+  E=null;$('dlg').innerHTML=`<h2 id="dt">Colar lista</h2><p class="soft">Um convite por linha, neste formato, com * para criança:</p><p>Marcos, Ana e família; 63 99999-0000; Marcos, Ana, Júlia*</p><textarea id="l-t" aria-label="Lista de convites"></textarea><p id="l-r" role="status" style="margin:10px 0 0"></p><div class="acts"><button class="b p" id="l-ok" disabled>Cadastrar</button><button class="b" id="d-no">Cancelar</button></div>`;$('dlg').showModal();
+}
+$('dlg').addEventListener('input',e=>{const t=e.target,d=t.dataset;
+  if(t.id==='l-t'){const l=lerLista(t.value),er=l.filter(x=>x.er);$('l-r').textContent=er.length?'Corrija: '+er.map(x=>x.er).join('; ')+'.':l.length?`${pl(l.length,'convite','convites')}, ${pl(l.reduce((a,x)=>a+x.p.length,0),'pessoa','pessoas')}.`:'';$('l-ok').disabled=!l.length||er.length>0;return}
+  if(t.id==='d-n')E.n=t.value;if(t.id==='d-t')E.tel=t.value;if(d.pn)E.p[d.pn].n=t.value;if(d.pc)E.p[d.pc].c=t.checked});
+$('dlg').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.pr){E.p.splice(+b.dataset.pr,1);pinta()}
+  else if(b.id==='d-add'){E.p.push({n:'',c:false,r:''});pinta();$('d-p'+(E.p.length-1)).focus()}
+  else if(b.id==='d-no')$('dlg').close();
+  else if(b.id==='l-ok'){
+    const l=lerLista($('l-t').value);b.disabled=true;
+    const ok=await faz(async()=>{for(let i=0;i<l.length;i+=200){const w=writeBatch(db);l.slice(i,i+200).forEach(x=>{const c=codigo();w.set(doc(db,'convites',c),novoDoc(x.n,x.p));w.set(doc(db,'contatos',c),{tel:x.tel,e:false})});await w.commit()}},pl(l.length,'convite cadastrado','convites cadastrados'));
+    if(ok){$('dlg').close();S.t='lista';tudo()}else b.disabled=false;
+  }
+  else if(b.id==='d-ok'){
+    const d=fone(E.tel);
+    if(!E.n.trim()||E.p.some(p=>!p.n.trim()))return pinta('Preencha o nome do convite e o de cada pessoa.');
+    if(E.tel?.trim()&&(d.length<12||d.length>13))return pinta('Confira o WhatsApp: use DDD e número.');
+    b.disabled=true;const c=E.id||codigo(),p=E.p.map(x=>({n:x.n.trim(),c:!!x.c})),w=writeBatch(db);
+    if(E.id)w.update(doc(db,'convites',c),{n:E.n.trim(),p,r:junta(E.p)});else w.set(doc(db,'convites',c),novoDoc(E.n.trim(),p));
+    w.set(doc(db,'contatos',c),{tel:(E.tel||'').trim(),e:!!E.e});
+    if(await faz(()=>w.commit(),'Convite salvo')){S.ab=c;S.t='lista';S.f='todos';$('busca').value='';$('dlg').close();tudo()}else b.disabled=false;
+  }});
+
+function planilha(){
+  const q=v=>{v=String(v??'');if(/^[=+\-@\t]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'};
+  const l=[['Convite','Pessoa','Tipo','Resposta','Restrição','Recado','WhatsApp'],...todos().flatMap(g=>g.p.map((p,i)=>[g.n,p.n,p.c?'Criança':'Adulto',R[p.r],i?'':g.x,i?'':g.m,i?'':g.tel]))];
+  const u=URL.createObjectURL(new Blob(['\ufeff'+l.map(a=>a.map(q).join(';')).join('\r\n')],{type:'text/csv'})),a=document.createElement('a');
+  a.href=u;a.download='convidados.csv';a.click();setTimeout(()=>URL.revokeObjectURL(u),9e3);
+}
+document.addEventListener('click',async e=>{const b=e.target.closest('button,a');if(!b||$('dlg').contains(b))return;const d=b.dataset,g=i=>todos().find(x=>x.id===i);
+  if(!d.x)S.del=null;
+  const marca=(i,v)=>setDoc(doc(db,'contatos',i),{tel:g(i).tel||'',e:v});
+  if(d.t){S.t=d.t;if(d.t==='evento')evento();tudo()}
+  else if(b.id==='novo')dialogo();
+  else if(b.id==='colar')colar();
+  else if(d.f){S.f=d.f;S.ab=null;tudo()}
+  else if(d.a){S.ab=S.ab===d.a?null:d.a;tudo()}
+  else if(d.z){if(!g(d.z).e)faz(()=>marca(d.z,true))}
+  else if(d.sim)faz(()=>marca(d.sim,true));
+  else if(d.ne)faz(()=>marca(d.ne,false));
+  else if(d.c)copia(link(d.c),'Link copiado');
+  else if(d.e)dialogo(g(d.e));
+  else if(d.x){
+    if(S.del!==d.x){S.del=d.x;return tudo()}
+    S.del=null;const x=g(d.x);
+    faz(async()=>{if(x.fam)return deleteDoc(doc(db,'convites',cfg.familia,'respostas',x.id));const w=writeBatch(db);w.delete(doc(db,'convites',x.id));w.delete(doc(db,'contatos',x.id));await w.commit()},'Excluído');
+  }
+  else if(b.id==='cozinha')copia(`Jantar de 20/02\nAdultos: ${n('j',false)}\nCrianças: ${n('j',true)}\nTotal: ${n('j')}\nRestrições: ${restr().map(x=>`${x.x} (${x.n})`).join('; ')||'nenhuma'}`,'Resumo copiado');
+  else if(b.id==='csv')planilha();
+  else if(b.id==='cfam')copia(link(cfg.familia),'Link copiado');
+  else if(b.id==='gfam'){b.disabled=true;const c=codigo();if(!await faz(async()=>{const w=writeBatch(db);w.set(doc(db,'convites',c),{tipo:'fam',criado:serverTimestamp()});w.update(doc(db,'config','painel'),{familia:c});await w.commit()},'Link criado'))b.disabled=false}
+  else if(b.id==='salvar'){
+    const v=k=>$('ev-'+k).value.trim();if(!v('prazo'))return toast('Informe o prazo de resposta');
+    b.disabled=true;await faz(async()=>{const w=writeBatch(db);w.set(doc(db,'config','evento'),{culto:v('culto'),nome:v('nome'),end:v('end'),prazo:v('prazo'),limite:lim(v('prazo'))});w.update(doc(db,'config','painel'),{teto:Math.max(0,+v('teto')||0)});await w.commit()},'Dados do evento salvos');b.disabled=false;
+  }
+  else if(b.id==='entrar'){b.disabled=true;try{await signInWithPopup(auth,new GoogleAuthProvider())}catch(x){console.error(x);$('lmsg').textContent=x.code==='auth/unauthorized-domain'?'Autorize este endereço no Firebase, em Authentication, Configurações, Domínios autorizados.':'O login não foi concluído. Tente de novo.'}b.disabled=false}
+  else if(b.id==='sair')signOut(auth);
+});
+document.addEventListener('change',e=>{const d=e.target.dataset;if(d.g){const g=conv.find(x=>x.id===d.g);g.p[d.i].r=e.target.value;faz(()=>updateDoc(doc(db,'convites',g.id),{r:junta(g.p)}))}});
+$('busca').addEventListener('input',()=>lista());
+
+const lim=d=>Timestamp.fromDate(new Date(d+'T23:59:59-03:00'));
+let bruto=[], recusa='';
+function monta(){
+  conv=bruto.filter(x=>x.tipo==='ind').sort((a,b)=>a.n.localeCompare(b.n,'pt-BR')).map(x=>({...x,...(cont[x.id]||{}),p:x.p.map((p,i)=>({...p,r:(x.r||'')[i]?.replace('-','')||''}))}));
+  tudo();
+}
+const porta=(msg,bt)=>{$('app').hidden=true;$('login').hidden=false;$('lmsg').textContent=msg;$('entrar').hidden=!bt};
+function ouvir(){
+  const caiu=e=>{console.error(e);toast('A conexão com o banco caiu. Recarregue a página.')};
+  const mapa=s=>s.docs.map(d=>({...d.data(),id:d.id}));
+  soltar=[
+    onSnapshot(collection(db,'convites'),s=>{bruto=mapa(s);monta()},caiu),
+    onSnapshot(collection(db,'contatos'),s=>{cont=Object.fromEntries(mapa(s).map(({id,...x})=>[id,x]));monta()},caiu),
+    onSnapshot(doc(db,'config','evento'),s=>{ev=s.data()||{};evento();tudo()},caiu),
+    onSnapshot(doc(db,'config','painel'),s=>{cfg=s.data()||{};evento();tudo();
+      if(cfg.familia&&cfg.familia!==famAtual){famAtual=cfg.familia;soltaFam?.();soltaFam=onSnapshot(collection(db,'convites',famAtual,'respostas'),q=>{
+        fam=mapa(q).map(a=>({...a,fam:true,e:true,p:a.vai==='s'?Array.from({length:a.ad+a.cr},(_,i)=>({n:i?'Acompanhante':a.n,c:i>=a.ad,r:'j'})):[{n:a.n,c:false,r:'n'}]}));tudo()},caiu)}
+    },caiu)];
+}
+if(firebaseConfig.projectId==='COLE_AQUI')porta('Falta preencher o arquivo config.js com os dados do seu projeto no Firebase.');
+else{
+  const app=initializeApp(firebaseConfig);auth=getAuth(app);db=getFirestore(app);
+  onAuthStateChanged(auth,async u=>{
+    soltar.forEach(f=>f());soltar=[];soltaFam?.();soltaFam=null;famAtual=null;bruto=[];conv=[];cont={};fam=[];
+    if(!u){porta(recusa||'Entre com a conta autorizada.',true);recusa='';return}
+    porta('Carregando…');
+    try{
+      const p=await getDoc(doc(db,'config','painel')),v=await getDoc(doc(db,'config','evento'));
+      if(!p.exists())await setDoc(doc(db,'config','painel'),{teto:120,familia:''});
+      if(!v.exists())await setDoc(doc(db,'config','evento'),{culto:'',nome:'',end:'',prazo:'2027-02-07',limite:lim('2027-02-07')});
+    }catch(e){console.error(e);if(e.code==='permission-denied'){recusa=`A conta ${u.email} não tem acesso. Confira o e-mail no firestore.rules.`;return signOut(auth)}return porta('Não foi possível conectar. Recarregue a página.')}
+    $('login').hidden=true;$('app').hidden=false;ouvir();
+  });
+}
+</script>
+</body>
+</html>

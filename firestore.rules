@@ -1,0 +1,60 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+
+    // Troque pelo seu e-mail Google. Para dar acesso a mais alguém, separe por vírgula.
+    function admin() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email in ['SEU-EMAIL@gmail.com'];
+    }
+    function noPrazo() {
+      return request.time < get(/databases/$(db)/documents/config/evento).data.limite;
+    }
+    function textos(d) {
+      return d.x is string && d.x.size() <= 300 && d.m is string && d.m.size() <= 1000;
+    }
+
+    // Horário e local: o convite lê. Limite de pessoas e link da família: só o painel.
+    match /config/evento { allow get: if true; }
+    match /config/{doc} { allow read, write: if admin(); }
+
+    // Telefones e envios: só o painel.
+    match /contatos/{codigo} { allow read, write: if admin(); }
+
+    match /convites/{codigo} {
+      // Abre um convite só com o código. Ninguém de fora consegue listar.
+      allow get: if true;
+      allow list, create, delete: if admin();
+      // O convidado muda apenas a própria resposta, e só até o prazo.
+      allow update: if admin() || (
+        resource.data.tipo == 'ind'
+        && noPrazo()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['r', 'x', 'm', 'em'])
+        && request.resource.data.r is string
+        && request.resource.data.r.matches('^[jn]+$')
+        && request.resource.data.r.size() == resource.data.p.size()
+        && request.resource.data.em == request.time
+        && textos(request.resource.data)
+      );
+
+      // Respostas do link único da família.
+      match /respostas/{id} {
+        allow get: if true;
+        allow list, delete: if admin();
+        allow create, update: if noPrazo()
+          && id.size() >= 20
+          && get(/databases/$(db)/documents/convites/$(codigo)).data.tipo == 'fam'
+          && request.resource.data.keys().hasAll(['n', 'vai', 'ad', 'cr', 'x', 'm', 'em'])
+          && request.resource.data.keys().hasOnly(['n', 'vai', 'ad', 'cr', 'x', 'm', 'em'])
+          && request.resource.data.n is string
+          && request.resource.data.n.size() > 0 && request.resource.data.n.size() <= 80
+          && request.resource.data.vai in ['s', 'n']
+          && request.resource.data.ad is int && request.resource.data.ad >= 1 && request.resource.data.ad <= 15
+          && request.resource.data.cr is int && request.resource.data.cr >= 0 && request.resource.data.cr <= 15
+          && request.resource.data.em == request.time
+          && textos(request.resource.data);
+      }
+    }
+  }
+}
