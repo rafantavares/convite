@@ -152,7 +152,6 @@ button{cursor:pointer}
 .ok li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;padding:10px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
 .ok li b{font-weight:600}
 .ok .btn{border-color:#8fa3c4}
-.pix{margin-top:26px;padding-top:20px;border-top:1px solid var(--line)}.pix p{margin:4px 0 14px}.pix small{font-weight:400}.pix #pixr{margin:12px 0 0;overflow-wrap:anywhere}
 .bar{position:fixed;z-index:5;inset:auto 0 0;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:#07142cf2;border-top:1px solid var(--line);text-align:center;transition:transform .3s}
 .bar .btn{width:min(100%,420px)}
 .bar.off{transform:translateY(110%);visibility:hidden}
@@ -182,7 +181,6 @@ const guarda=v=>{try{localStorage.setItem(CH,v)}catch{}};
 let rid=le();
 
 const seg=(name,ops,val,cls='')=>`<div class="seg ${cls}">${ops.map(([v,t])=>`<label><input type="radio" id="${name}-${v}" name="${name}" value="${v}" ${v===val?'checked':''}><span>${t}</span></label>`).join('')}</div>`;
-const pix=()=>EV.pix?`<div class="pix"><b>Presente <small>(opcional)</small></b><p>Sua presença é o mais importante. Se quiser me presentear, pode ser por Pix.</p><button class="btn" id="pix">Copiar chave Pix</button><p id="pixr" role="status" hidden></p></div>`:'';
 const ms=()=>EV.limite?EV.limite.toMillis():Infinity;
 const noPrazo=()=>Date.now()<ms();
 const prazo=()=>EV.prazo?new Date(EV.prazo+'T12:00:00').toLocaleDateString('pt-BR',{day:'numeric',month:'long'}):'';
@@ -220,7 +218,7 @@ function form(){
   if(S.feito){
     const nenhum=fam?S.vai==='n':C.p.every((p,i)=>S.r[i]==='n');
     const li=fam?(nenhum?[[S.nome,'Não vai conseguir ir']]:[[S.nome,'Vai'],['Adultos',S.ad],['Crianças',S.cr]]):C.p.map((p,i)=>[p.n,OPC.find(o=>o[0]===S.r[i])[1]]);
-    h=`<div class="ok" tabindex="-1" id="ok"><h2>${nenhum?'Resposta recebida':'Presença confirmada'}</h2><p>${nenhum?'Obrigado por avisar. Sua companhia fará falta.':'Obrigado por celebrar este dia comigo.'}</p><ul>${li.map(([a,b])=>`<li><b>${esc(a)}</b><span>${esc(b)}</span></li>`).join('')}</ul>${pode?`<p>Você pode mudar a resposta${prazo()?' até '+prazo():''}.</p><button class="btn" id="mudar">Alterar resposta</button>`:'<p>O prazo para mudar a resposta terminou. Se precisar, fale direto comigo.</p>'}${pix()}</div>`;
+    h=`<div class="ok" tabindex="-1" id="ok"><h2>${nenhum?'Resposta recebida':'Presença confirmada'}</h2><p>${nenhum?'Obrigado por avisar. Sua companhia fará falta.':'Obrigado por celebrar este dia comigo.'}</p><ul>${li.map(([a,b])=>`<li><b>${esc(a)}</b><span>${esc(b)}</span></li>`).join('')}</ul>${pode?`<p>Você pode mudar a resposta${prazo()?' até '+prazo():''}.</p><button class="btn" id="mudar">Alterar resposta</button>`:'<p>O prazo para mudar a resposta terminou. Se precisar, fale direto comigo.</p>'}</div>`;
   }else if(!pode){
     h=`<h2>O prazo terminou</h2><p class="soft">As confirmações foram até ${prazo()}. Se ainda quiser responder, fale direto comigo.</p>`;
   }else{
@@ -228,11 +226,9 @@ function form(){
     if(fam){
       h+=`<label class="f" style="margin-bottom:20px"><span>Seu nome</span><input id="nome" autocomplete="name" maxlength="80" value="${esc(S.nome)}"></label>`+seg('vai',[['s','Vou'],['n','Não vou conseguir']],S.vai,'two');
       if(S.vai==='s')h+=`<div style="margin-top:20px">${[['ad','Adultos, contando você'],['cr','Crianças']].map(([k,t])=>`<div class="step"><span>${t}</span><div><button class="btn" data-k="${k}" data-d="-1" aria-label="Diminuir ${t}">−</button><output id="o-${k}">${S[k]}</output><button class="btn" data-k="${k}" data-d="1" aria-label="Aumentar ${t}">+</button></div></div>`).join('')}</div>`;
-      h+=pix();
     }else{
       if(C.p.length>1)h+=`<button class="btn" id="todos" style="width:100%;margin:6px 0 22px">Vamos todos</button>`;
       h+=C.p.map((p,i)=>`<fieldset class="pes"><legend>${esc(p.n)}${p.c?' <small>criança</small>':''}</legend>${seg('p'+i,OPC,S.r[i],'two')}</fieldset>`).join('');
-      h+=pix();
     }
     h+=`<p class="err" role="alert" ${S.err?'':'hidden'}>${esc(S.err)}</p><button class="btn main send" id="send" ${enviando?'disabled':''}>${enviando?'Enviando…':'Enviar resposta'}</button>`;
   }
@@ -263,7 +259,6 @@ $('form').addEventListener('click',e=>{
   else if(b.dataset.k){const k=b.dataset.k;S[k]=Math.min(15,Math.max(k==='ad'?1:0,S[k]+ +b.dataset.d));$('o-'+k).textContent=S[k]}
   else if(b.id==='mudar'){S.feito=0;form()}
   else if(b.id==='send')enviar();
-  else if(b.id==='pix'){const d=t=>{$('pixr').textContent=t;$('pixr').hidden=false};navigator.clipboard.writeText(EV.pix).then(()=>d('Chave copiada. No app do banco, confira o nome Rafael Nunes Tavares antes de enviar.'),()=>d('Chave: '+EV.pix))}
 });
 $('form').addEventListener('input',e=>{if(e.target.id==='nome')S.nome=e.target.value});
 $('form').addEventListener('change',e=>{
